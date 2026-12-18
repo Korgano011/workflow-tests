@@ -1,0 +1,37 @@
+name: Daily Reports
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      date:
+        type: string
+        default: ""
+      start_time:
+        type: string
+        default: ""
+      lunch:
+        type: string
+        default: ""
+      end_time:
+        type: string
+        default: ""
+      morning_activity:
+        type: string
+        default: ""
+      afternoon_activity:
+        type: string
+        default: ""
+      
+jobs:
+  generate-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create reports
+        run: |
+         echo "Date: ${{ inputs.date }}"
+         echo "Start time: ${{ inputs.start_time }}"
+         echo "Lunch: ${{ inputs.lunch }}"
+         echo "End Time: ${{ inputs.end_time }}"
+         echo "Morning Activity: ${{ inputs.morning_activity }}"
+         echo "Afternoon Activity: ${{ inputs.afternoon_activity }}"
